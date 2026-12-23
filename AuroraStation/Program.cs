@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace AuroraStation
 {
@@ -7,7 +7,14 @@ namespace AuroraStation
         static void Main(string[] args)
         {
             Console.WriteLine("=== ПУЛЬТ КОСМИЧЕСКОЙ СТАНЦИИ «АВРОРА» ===");
-            Console.WriteLine("Инициализация систем...");
+            Console.WriteLine("Сводный отчёт по подсистемам:\n");
+
+            LifeSupport.PrintStatus();
+            Navigation.PrintNavigationInfo();
+            Cargo.PrintCargoInfo();
+            Communications.PrintCommStatus();
+
+            Console.WriteLine("\nВсе системы проверены.");
         }
     }
 }
