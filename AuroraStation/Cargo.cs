@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace AuroraStation
 {
@@ -8,9 +8,12 @@ namespace AuroraStation
 
         public static double GetTotalWeight() => 1850.5;
 
+        public static bool IsOverloaded() => GetTotalWeight() > 2000.0;
+
         public static void PrintCargoInfo()
         {
-            Console.WriteLine($"[Грузовой отсек] Контейнеров: {GetContainerCount()} шт., Общий вес: {GetTotalWeight()} т.");
+            string status = IsOverloaded() ? "ПЕРЕГРУЗ" : "В норме";
+            Console.WriteLine($"[Грузовой отсек] Контейнеров: {GetContainerCount()} шт., Общий вес: {GetTotalWeight()} т. Статус: {status}");
         }
     }
 }
